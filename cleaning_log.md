@@ -4,102 +4,71 @@
 > Hapus seluruh teks dalam blok kutip seperti ini sebelum mengumpulkan.
 > Berkas ini diletakkan di **akar repositori** dengan nama persis `cleaning_log.md`.
 
-**Tim:**
-**Dataset:**
-**Baris mentah:** → **baris bersih:**
-**Terakhir diperbarui:**
 
----
+# Cleaning Log
 
-## Cara mengisi
+**Tim:** Capybara  
+**Dataset:** Student Study Habits and AI Impact on Grades  
+**Baris mentah:** 5.000 → **Baris bersih:** 5.000  
+**Terakhir diperbarui:** 21 Desember 2026
 
-> Setiap baris menjawab tiga hal: **apa yang diubah, berapa banyak, dan mengapa**.
-> Kolom *Alasan* adalah yang dinilai (Rubrik M2, bobot 30). Tulis MENGAPA, bukan mengulang nama langkah.
->
-> | Ditulis begini | Dinilai |
-> |---|---|
-> | "Kolom umur diisi dengan median" | Deskripsi tindakan. Nilai rendah. |
-> | "Kolom umur diisi dengan median karena kekosongannya hanya 3% dan tersebar merata di semua kelompok; membuang baris ditolak karena menghapus 48 transaksi yang kolom lainnya lengkap" | Justifikasi. Nilai penuh. |
->
-> Catat **saat** Anda mengerjakan langkahnya, bukan di akhir. Log yang ditulis belakangan selalu kehilangan alasan yang sebenarnya.
+## Urutan Langkah
 
----
+| No. | Langkah | Kolom | Baris terdampak | Keputusan | Alasan |
+|---|---|---|---:|---|---|
+| 1 | Pemeriksaan tipe data | Seluruh kolom | 0 | Pertahankan | Tipe data sudah sesuai dengan karakteristik variabel. |
+| 2 | Pemeriksaan konsistensi kategori | Student_ID, AI_Usage_Purpose | 0 | Pertahankan | Tidak ditemukan inkonsistensi penulisan kategori. |
+| 3 | Pemeriksaan placeholder | Seluruh kolom | 0 | Pertahankan | Tidak ditemukan placeholder yang diperiksa. |
+| 4 | Pemeriksaan duplikasi | Seluruh kolom | 0 | Tidak dihapus | Tidak ditemukan duplikasi baris maupun Student_ID. |
+| 5 | Pemeriksaan validitas | Kolom numerik | 0 | Pertahankan | Tidak ditemukan pelanggaran aturan rentang yang diperiksa. |
+| 6 | Pengisian durasi AI kategori Not Used | AI_Tools_Usage_Hours | 14 | Isi dengan 0 | Kategori Not Used menunjukkan mahasiswa tidak menggunakan AI. |
+| 7 | Imputasi durasi AI | AI_Tools_Usage_Hours | 61 | Median per kategori | Mempertimbangkan perbedaan durasi berdasarkan tujuan penggunaan AI. |
+| 8 | Imputasi durasi belajar | Study_Hours_Per_Day | 75 | Median 4,53 | Median relatif tahan terhadap nilai ekstrem. |
+| 9 | Imputasi kehadiran | Attendance_Percentage | 75 | Median 81,79 | Mempertahankan record tanpa menghapus informasi lainnya. |
+| 10 | Imputasi durasi tidur | Sleep_Hours_Per_Night | 75 | Median 7,00 | Mengurangi pengaruh nilai ekstrem terhadap imputasi. |
+| 11 | Imputasi IPK | Previous_GPA | 75 | Median 3,00 | Mempertahankan kelengkapan data tanpa menghapus record. |
 
-## Urutan langkah
+Penghapusan baris tidak dipilih karena akan menghilangkan 367 record yang masih memiliki informasi lain. Mekanisme kekosongan diduga MCAR berdasarkan pemeriksaan awal, tetapi belum dapat dipastikan.
 
-> Urutan ini bukan selera. Langkah yang dikerjakan terlalu awal membuat langkah berikutnya salah.
-> Hapus baris yang tidak Anda perlukan, tetapi jangan mengubah urutannya tanpa alasan.
-
-| # | Langkah | Kolom | Baris terdampak | Keputusan | Alasan |
-|---|---|---|---|---|---|
-| 1 | Perbaiki tipe data | | | | |
-| 2 | Buang spasi pada kolom teks | | | | |
-| 3 | Placeholder menjadi kosong | | | | |
-| 4 | Seragamkan kategori | | | | |
-| 5 | Tangani duplikat | | | | |
-| 6 | Tangani nilai mustahil | | | | |
-| 7 | Tangani nilai kosong | | | | |
-| 8 | Buat kolom turunan | | | | |
-| 9 | | | | | |
-| 10 | | | | | |
-
----
-
-## Peta keputusan manual
-
-> Penyeragaman yang **tidak bisa diputuskan mesin**: sinonim, salah ketik, penggabungan kategori.
-> Kolom terakhir adalah yang paling penting — dari mana Anda tahu penggabungan itu benar?
+## Peta Keputusan Manual
 
 | Nilai asal | Diubah menjadi | Dasar keputusan |
 |---|---|---|
-| | | |
-| | | |
-| | | |
+| Durasi AI kosong pada kategori Not Used | 0 | Kesesuaian antara tujuan dan durasi penggunaan AI. |
 
----
-
-## Yang sengaja TIDAK diubah
-
-> Sama pentingnya dengan yang diubah. Masalah yang Anda temukan tetapi putuskan untuk dibiarkan,
-> beserta alasannya dan akibatnya bagi analisis.
+## Yang Sengaja Tidak Diubah
 
 | Masalah | Mengapa dibiarkan | Akibat bagi analisis |
 |---|---|---|
-| | | |
-| | | |
+| Satu record menggunakan AI tetapi berdurasi 0 | Kemungkinan pembulatan belum dapat dipastikan. | Menjadi keterbatasan analisis durasi AI. |
+| Nilai ekstrem yang masih valid | Tidak terdapat bukti bahwa nilai tersebut salah. | Variasi data tetap dipertahankan. |
 
----
+## Pertanyaan yang Belum Terjawab
 
-## Pertanyaan yang belum terjawab
+- Apakah durasi AI bernilai 0 pada kategori pengguna AI disebabkan oleh pembulatan?
+- Apakah mekanisme missing values benar-benar MCAR?
 
-> Hal yang perlu dikonfirmasi ke pemilik data atau dosen. Tuliskan meskipun belum ada jawabannya;
-> daftar ini menjadi bagian "Keterbatasan" pada laporan M2.
+## Dampak Keseluruhan
 
-- [ ]
-- [ ]
-- [ ]
+| Ukuran | Sebelum | Sesudah |
+|---|---:|---:|
+| Jumlah baris | 5000 | 5000 |
+| Jumlah kolom | 8 | 8 |
+| Total sel kosong | 375 | 0 |
+| Baris duplikat | 0 | 0 |
+| Kategori tujuan penggunaan AI | 4 | 4 |
+| Rata-rata durasi belajar | 4,5151 | 4,5153 |
+| Median durasi belajar | 4,53 | 4,53 |
 
----
-
-## Dampak keseluruhan
-
-| Ukuran | Sebelum | Sesudah | Catatan |
-|---|---|---|---|
-| Jumlah baris | | | |
-| Jumlah kolom | | | |
-| Total sel kosong | | | |
-| Baris duplikat | | | |
-| Kategori pada kolom kunci | | | |
-
-> **Nilai kosong Anda kemungkinan bertambah**, karena placeholder yang tadinya menyamar sebagai angka
-> kini jujur mengaku kosong. Laporkan apa adanya dan jelaskan sebabnya di kolom Catatan.
-
----
+Imputasi tidak menyebabkan perubahan distribusi yang mencolok pada durasi belajar.
 
 ## Reproduktibilitas
 
-- [ ] Notebook berjalan dari awal sampai akhir setelah *Restart and run all*
-- [ ] Pembersihan dibungkus dalam satu fungsi, bukan tersebar di banyak sel
-- [ ] `data/raw/` tidak berubah dan tidak ikut diunggah
-- [ ] Hasil tersimpan di `data/processed/`
+- [x] Menggunakan path relatif.
+- [x] Pembersihan dilakukan pada salinan data mentah.
+- [x] Validasi akhir menggunakan assert dan menunjukkan hasil lulus.
+- [x] Dataset bersih tersedia dalam repositori.
+- [ ] Restart & Run All pada environment baru belum diverifikasi ulang.
+- [ ] Pemeriksaan dengan cek_m2.py belum dikonfirmasi.
+ta/processed/`
 - [ ] `python cek_m2.py` berjalan tanpa status GAGAL
